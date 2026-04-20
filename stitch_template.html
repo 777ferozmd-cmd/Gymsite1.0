@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KINETIC - Build the body you want</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-lowest": "#000000",
+                      "on-secondary": "#525151",
+                      "primary-dim": "#ff7346",
+                      "secondary-container": "#474746",
+                      "on-surface": "#ffffff",
+                      "secondary-dim": "#d6d4d3",
+                      "on-background": "#ffffff",
+                      "on-error-container": "#ffa8a3",
+                      "on-primary-fixed-variant": "#571400",
+                      "surface-dim": "#0e0e0e",
+                      "error": "#ff716c",
+                      "surface-tint": "#ff906d",
+                      "error-container": "#9f0519",
+                      "surface-bright": "#2c2c2c",
+                      "tertiary": "#f1afff",
+                      "on-primary": "#5b1600",
+                      "outline": "#777575",
+                      "on-primary-fixed": "#000000",
+                      "tertiary-fixed-dim": "#dc8ef0",
+                      "on-secondary-fixed-variant": "#5c5b5b",
+                      "on-tertiary-fixed-variant": "#641d7a",
+                      "tertiary-container": "#eb9bfe",
+                      "surface-container-highest": "#262626",
+                      "inverse-primary": "#af3200",
+                      "tertiary-fixed": "#eb9bfe",
+                      "on-tertiary-fixed": "#3b004d",
+                      "surface-variant": "#262626",
+                      "on-surface-variant": "#adaaaa",
+                      "primary-fixed-dim": "#ff5d26",
+                      "on-primary-container": "#460f00",
+                      "surface": "#0e0e0e",
+                      "inverse-on-surface": "#565554",
+                      "tertiary-dim": "#dc8ef0",
+                      "background": "#0e0e0e",
+                      "primary": "#ff906d",
+                      "surface-container-high": "#201f1f",
+                      "primary-fixed": "#ff784d",
+                      "on-error": "#490006",
+                      "primary-container": "#ff784d",
+                      "surface-container": "#1a1919",
+                      "on-secondary-fixed": "#3f3f3f",
+                      "outline-variant": "#494847",
+                      "secondary-fixed": "#e4e2e1",
+                      "secondary": "#e4e2e1",
+                      "on-tertiary-container": "#5a1170",
+                      "error-dim": "#d7383b",
+                      "on-secondary-container": "#d2d0cf",
+                      "surface-container-low": "#131313",
+                      "secondary-fixed-dim": "#d6d4d3",
+                      "on-tertiary": "#651e7b",
+                      "inverse-surface": "#fcf8f8"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {},
+              "fontFamily": {
+                      "headline": [
+                              "Space Grotesk"
+                      ],
+                      "body": [
+                              "Manrope"
+                      ],
+                      "label": [
+                              "Space Grotesk"
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-[#ff5d26] selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#0e0e0e]/60 backdrop-blur-xl transition-all duration-300">
+<div class="flex justify-between items-center px-8 py-6 w-full max-w-7xl mx-auto">
+<a class="text-2xl font-bold tracking-tighter text-[#ff5d26] uppercase font-headline" href="#" style="">Majaaa</a>
+<div class="hidden md:flex items-center space-x-8"><a class="text-[#adaaaa] hover:text-[#e4e2e1] transition-colors font-headline text-sm uppercase tracking-wide font-bold" href="#">Home</a>
+<a class="text-[#adaaaa] hover:text-[#e4e2e1] transition-colors font-headline text-sm uppercase tracking-wide font-bold" href="#" style="">programs</a>
+<a class="text-[#adaaaa] hover:text-[#e4e2e1] transition-colors font-headline text-sm uppercase tracking-wide font-bold" href="#" style="">trainers</a>
+<a class="text-[#adaaaa] hover:text-[#e4e2e1] transition-colors font-headline text-sm uppercase tracking-wide font-bold" href="#" style="">gallery</a>
+<a class="text-[#adaaaa] hover:text-[#e4e2e1] transition-colors font-headline text-sm uppercase tracking-wide font-bold" href="#" style="">Membership</a>
+</div>
+<button class="bg-[#ff5d26] text-on-primary-fixed font-headline font-bold py-3 px-6 rounded-md hover:bg-primary-container transition-all scale-95 duration-200 ease-in-out" style="">
+                JOIN NOW
+            </button>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center pt-24 overflow-hidden bg-surface-container-lowest">
+<div class="absolute inset-0 z-0 opacity-40">
+<img alt="Gym Background" class="w-full h-full object-cover" data-alt="Intense dramatic lighting on heavy battle ropes in a premium industrial dark gym setting with neon orange accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4nqXweZOY4Fpfjy1sNiDuERMvpBBRo4fDmDsVCCvTUfphuiLr6KFRbpMC14iXy6Y5brL4bgIFOXSIO5mMoCcmrXdCo9w-Ddzn0TM6yON9IYR66QkN7EB_ZCEeFR-vp0qaskZlRGXYLqCvaWTCxMioIrr_gMrNt1pXjeRRuq511VLBQX19Xu_cmAxJxNkDOY5JDsHoub_-Ca1yYFFsqT4x7DBxv6P1QTkhgoDk38JUaOuxGmApFEYhTYkR1JBGbWaRixdeVikrMf7p" style=""/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/80 to-transparent"></div>
+</div>
+<div class="relative z-10 w-full max-w-7xl mx-auto px-8 lg:px-12">
+<div class="max-w-3xl">
+<h1 class="font-headline font-bold text-5xl md:text-7xl lg:text-[5rem] leading-none tracking-tight text-on-surface mb-6 uppercase" style="">
+                    Build the body <br/><span class="text-[#ff5d26]" style="">you want</span>
+</h1>
+<p class="font-body text-lg md:text-xl text-on-surface-variant mb-10 max-w-xl" style="">
+                    Elite training. Premium spaces. Proven results. We don't do easy. We do transformation. Step into the void and ignite your potential.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="bg-gradient-to-br from-[#ff5d26] to-[#ff784d] text-on-primary-fixed font-headline font-bold text-lg py-4 px-8 rounded-md hover:brightness-110 transition-all flex items-center justify-center" style="">
+                        START YOUR JOURNEY
+                        <span class="material-symbols-outlined ml-2 text-xl font-bold" style="">arrow_forward</span>
+</button>
+<button class="border-2 border-[#ff5d26]/40 bg-surface-container-lowest/50 text-secondary font-headline font-bold text-lg py-4 px-8 rounded-md hover:border-[#ff5d26] hover:text-[#ff5d26] transition-all backdrop-blur-sm" style="">
+                        EXPLORE PROGRAMS
+                    </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Why Section -->
+<section class="py-24 md:py-32 bg-surface relative">
+<div class="max-w-7xl mx-auto px-8 lg:px-12">
+<div class="mb-16">
+<span class="inline-block px-3 py-1 bg-surface-variant text-on-surface-variant font-label font-bold text-xs uppercase tracking-wider rounded-DEFAULT mb-4" style="">The Kinetic Standard</span>
+<h2 class="font-headline font-bold text-4xl md:text-5xl text-on-surface uppercase tracking-tight" style="">What sets us apart</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest p-8 rounded-lg group relative overflow-hidden">
+<div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-[#ff5d26]" style='font-variation-settings: "FILL" 1;'>fitness_center</span>
+</div>
+<div class="w-12 h-12 bg-surface-container-highest rounded-md flex items-center justify-center mb-6 text-[#ff5d26]">
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>fitness_center</span>
+</div>
+<h3 class="font-headline text-2xl font-bold text-on-surface mb-4 uppercase" style="">Premium Facilities</h3>
+<p class="font-body text-on-surface-variant leading-relaxed" style="">
+                        State-of-the-art equipment housed in an aggressively designed, acoustically engineered space that commands focus.
+                    </p>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-highest p-8 rounded-lg group relative overflow-hidden border border-outline-variant/20 shadow-[0_20px_40px_rgba(0,0,0,0.4)]">
+<div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-[#ff5d26]" style='font-variation-settings: "FILL" 1;'>groups</span>
+</div>
+<div class="w-12 h-12 bg-surface-bright rounded-md flex items-center justify-center mb-6 text-[#ff5d26]">
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>groups</span>
+</div>
+<h3 class="font-headline text-2xl font-bold text-on-surface mb-4 uppercase" style="">Expert Trainers</h3>
+<p class="font-body text-on-surface-variant leading-relaxed" style="">
+                        Industry veterans who demand precision. They don't just count reps; they redesign your movement mechanics.
+                    </p>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest p-8 rounded-lg group relative overflow-hidden">
+<div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-[#ff5d26]" style='font-variation-settings: "FILL" 1;'>analytics</span>
+</div>
+<div class="w-12 h-12 bg-surface-container-highest rounded-md flex items-center justify-center mb-6 text-[#ff5d26]">
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>analytics</span>
+</div>
+<h3 class="font-headline text-2xl font-bold text-on-surface mb-4 uppercase" style="">Tailored Programs</h3>
+<p class="font-body text-on-surface-variant leading-relaxed" style="">
+                        Data-driven architecture for your body. Every cycle, set, and session is meticulously planned for maximum yield.
+                    </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Results Section -->
+<section class="py-24 bg-surface-container-lowest border-y border-outline-variant/10">
+<div class="max-w-7xl mx-auto px-8 lg:px-12">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+<div>
+<h2 class="font-headline font-bold text-4xl md:text-5xl text-on-surface uppercase tracking-tight mb-6" style="">Numbers that speak <br/><span class="text-[#ff5d26]" style="">for themselves</span></h2>
+<p class="font-body text-on-surface-variant text-lg mb-8" style="">
+                        We don't deal in promises. We deal in metrics. Our community's dedication translates directly into measurable, undeniable progress.
+                    </p>
+<a class="inline-flex items-center text-[#ff5d26] font-headline font-bold uppercase hover:text-primary-container transition-colors" href="#" style="">
+                        View member results
+                        <span class="material-symbols-outlined ml-2 text-sm font-bold" style="">arrow_forward_ios</span>
+</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+<!-- Stat 1 -->
+<div class="bg-surface-container-high p-8 rounded-lg relative overflow-hidden">
+<div class="absolute -right-4 -bottom-4 text-surface font-headline font-bold text-8xl opacity-50 z-0" style="">2K+</div>
+<div class="relative z-10">
+<div class="font-headline text-5xl font-bold text-[#ff5d26] mb-2" style="">2,847</div>
+<div class="font-body text-on-surface font-bold uppercase tracking-wider text-sm" style="">Active Members</div>
+</div>
+</div>
+<!-- Stat 2 -->
+<div class="bg-surface-container-high p-8 rounded-lg relative overflow-hidden sm:translate-y-8">
+<div class="absolute -right-4 -bottom-4 text-surface font-headline font-bold text-8xl opacity-50 z-0" style="">89%</div>
+<div class="relative z-10">
+<div class="font-headline text-5xl font-bold text-[#ff5d26] mb-2" style="">89%</div>
+<div class="font-body text-on-surface font-bold uppercase tracking-wider text-sm" style="">Reach First Goal</div>
+</div>
+</div>
+<!-- Stat 3 -->
+<div class="bg-surface-container-high p-8 rounded-lg relative overflow-hidden sm:col-span-2">
+<div class="flex items-center space-x-2 mb-2">
+<span class="material-symbols-outlined text-[#ff5d26] text-3xl" style='font-variation-settings: "FILL" 1;'>star</span>
+<span class="material-symbols-outlined text-[#ff5d26] text-3xl" style='font-variation-settings: "FILL" 1;'>star</span>
+<span class="material-symbols-outlined text-[#ff5d26] text-3xl" style='font-variation-settings: "FILL" 1;'>star</span>
+<span class="material-symbols-outlined text-[#ff5d26] text-3xl" style='font-variation-settings: "FILL" 1;'>star</span>
+<span class="material-symbols-outlined text-[#ff5d26] text-3xl" style='font-variation-settings: "FILL" 1;'>star_half</span>
+</div>
+<div class="relative z-10">
+<div class="font-headline text-4xl font-bold text-on-surface mb-1" style="">4.9 Stars</div>
+<div class="font-body text-on-surface-variant font-bold uppercase tracking-wider text-sm" style="">Average Member Rating</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Gallery Section (Bento Grid) -->
+<section class="py-24 bg-surface">
+<div class="max-w-7xl mx-auto px-8 lg:px-12">
+<div class="flex justify-between items-end mb-12">
+<h2 class="font-headline font-bold text-4xl md:text-5xl text-on-surface uppercase tracking-tight" style="">See the space</h2>
+<button class="hidden md:flex items-center space-x-2 text-[#ff5d26] hover:text-[#ff784d] transition-colors font-headline uppercase font-bold text-sm" style="">
+<span class="" style="">Full Gallery</span>
+<span class="material-symbols-outlined font-bold" style="">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 grid-rows-[auto] md:grid-rows-2 gap-4 h-[800px] md:h-[600px]">
+<!-- Large Feature Image -->
+<div class="md:col-span-2 md:row-span-2 relative rounded-lg overflow-hidden group">
+<img alt="Main Gym Floor" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Wide shot of a dark moody premium gym floor with modern black equipment under strategic dramatic spotlights" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23333333'/%3E%3C/svg%3E" style=""/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/90 via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-6 left-6">
+<h3 class="font-headline text-xl text-on-surface uppercase font-bold" style="">The Main Floor</h3>
+<p class="font-body text-sm text-on-surface-variant font-bold" style="">Cardio &amp; Free Weights</p>
+</div>
+</div>
+<!-- Secondary Images -->
+<div class="md:col-span-1 md:row-span-1 relative rounded-lg overflow-hidden group hidden md:block">
+<img alt="Free Weights Area" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Close up of heavy black iron dumbbell weights neatly racked in a dark athletic training environment" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23333333'/%3E%3C/svg%3E" style=""/>
+<div class="absolute inset-0 bg-surface-container-lowest/20 group-hover:bg-transparent transition-colors"></div>
+</div>
+<div class="md:col-span-1 md:row-span-1 relative rounded-lg overflow-hidden group hidden md:block">
+<img alt="Personal Training" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Intense high-contrast shot of athletic trainer adjusting equipment in a dark sleek fitness studio" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23333333'/%3E%3C/svg%3E" style=""/>
+<div class="absolute inset-0 bg-surface-container-lowest/20 group-hover:bg-transparent transition-colors"></div>
+</div>
+<div class="md:col-span-2 md:row-span-1 relative rounded-lg overflow-hidden group hidden md:block">
+<img alt="Functional Turf Zone" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Wide perspective of an elite dark turf functional training zone with sleds and battle ropes" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23333333'/%3E%3C/svg%3E" style=""/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/80 via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-6 left-6">
+<h3 class="font-headline text-lg text-on-surface uppercase font-bold" style="">Turf Zone</h3>
+<p class="font-body text-sm text-on-surface-variant font-bold" style="">Functional &amp; HIIT</p>
+</div>
+</div>
+</div>
+<button class="md:hidden w-full mt-6 flex items-center justify-center space-x-2 text-[#ff5d26] font-headline uppercase font-bold py-4 border-2 border-[#ff5d26]/30 rounded-md" style="">
+<span class="" style="">View Full Gallery</span>
+</button>
+</div>
+</section>
+<!-- Testimonials Section -->
+<section class="py-24 bg-surface-container-lowest">
+<div class="max-w-7xl mx-auto px-8 lg:px-12">
+<h2 class="font-headline font-bold text-4xl md:text-5xl text-on-surface uppercase tracking-tight text-center mb-16" style="">Real <span class="text-[#ff5d26]" style="">Stories</span></h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Testimonial 1 -->
+<div class="bg-surface p-8 rounded-lg relative pt-12">
+<div class="absolute -top-6 left-8 w-16 h-16 rounded-full overflow-hidden border-2 border-[#ff5d26]">
+<img alt="Marcus" class="w-full h-full object-cover" data-alt="Portrait of an athletic man in a dark gym setting looking focused and determined" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23333333'/%3E%3C/svg%3E" style=""/>
+</div>
+<div class="flex text-[#ff5d26] mb-4" style="font-variation-settings: 'FILL' 1;">
+<span class="material-symbols-outlined text-sm" style="">star</span>
+<span class="material-symbols-outlined text-sm" style="">star</span>
+<span class="material-symbols-outlined text-sm" style="">star</span>
+<span class="material-symbols-outlined text-sm" style="">star</span>
+<span class="material-symbols-outlined text-sm" style="">star</span>
+</div>
+<p class="font-body text-on-surface-variant italic mb-6 font-medium" style="">
+                        "The atmosphere here forces you to level up. It's not just a gym; it's a proving ground. The trainers completely rebuilt my squat mechanics."
+                    </p>
+<div>
+<h4 class="font-headline font-bold text-on-surface uppercase" style="">Marcus T.</h4>
+<p class="font-body text-xs text-[#ff5d26] uppercase tracking-wide font-bold" style="">Member since 2022</p>
+</div>
+</div>
+<!-- Testimonial 2 -->
+<div class="bg-surface-container-highest p-8 rounded-lg relative pt-12 shadow-[0_20px_40px_rgba(0,0,0,0.3)] md:-translate-y-4">
+<div class="absolute -top-6 left-8 w-16 h-16 rounded-full overflow-hidden border-2 border-[#ff5d26]">
+<img alt="Sarah" class="w-full h-full object-cover" data-alt="Portrait of a strong athletic woman wiping sweat in a moody gym setting" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23333333'/%3E%3C/svg%3E" style=""/>
+</div>
+<div class="flex text-[#ff5d26] mb-4" style="font-variation-settings: 'FILL' 1;">
+<span class="material-symbols-outlined text-sm" style="">star</span>
+<span class="material-symbols-outlined text-sm" style="">star</span>
+<span class="material-symbols-outlined text-sm" style="">star</span>
+<span class="material-symbols-outlined text-sm" style="">star</span>
+<span class="material-symbols-outlined text-sm" style="">star</span>
+</div>
+<p class="font-body text-on-surface-variant italic mb-6 font-medium" style="">
+                        "I've trained at premium spots across the city, but nothing matches the intensity and precision of Kinetic. The equipment selection is flawless."
+                    </p>
+<div>
+<h4 class="font-headline font-bold text-on-surface uppercase" style="">Sarah J.</h4>
+<p class="font-body text-xs text-[#ff5d26] uppercase tracking-wide font-bold" style="">Powerlifter</p>
+</div>
+</div>
+<!-- Testimonial 3 -->
+<div class="bg-surface p-8 rounded-lg relative pt-12">
+<div class="absolute -top-6 left-8 w-16 h-16 rounded-full overflow-hidden border-2 border-[#ff5d26]">
+<img alt="David" class="w-full h-full object-cover" data-alt="Portrait of a fit older man looking intensely at the camera in a dark fitness studio" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23333333'/%3E%3C/svg%3E" style=""/>
+</div>
+<div class="flex text-[#ff5d26] mb-4" style="font-variation-settings: 'FILL' 1;">
+<span class="material-symbols-outlined text-sm" style="">star</span>
+<span class="material-symbols-outlined text-sm" style="">star</span>
+<span class="material-symbols-outlined text-sm" style="">star</span>
+<span class="material-symbols-outlined text-sm" style="">star</span>
+<span class="material-symbols-outlined text-sm" style="">star_half</span>
+</div>
+<p class="font-body text-on-surface-variant italic mb-6 font-medium" style="">
+                        "The data-driven approach to their programming changed everything for me. Cut the guesswork out entirely. Just show up and execute."
+                    </p>
+<div>
+<h4 class="font-headline font-bold text-on-surface uppercase" style="">David R.</h4>
+<p class="font-body text-xs text-[#ff5d26] uppercase tracking-wide font-bold" style="">Member since 2023</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-32 bg-surface relative overflow-hidden">
+<!-- Abstract background element -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#ff5d26]/5 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="max-w-4xl mx-auto px-8 relative z-10 text-center">
+<h2 class="font-headline font-bold text-5xl md:text-7xl text-on-surface uppercase tracking-tighter mb-6" style="">Start your <br/>transformation</h2>
+<p class="font-body text-xl text-on-surface-variant mb-12 max-w-2xl mx-auto font-medium" style="">
+                Stop waiting for the perfect moment. Lock in your commitment today and secure your spot on the floor.
+            </p>
+<form class="flex flex-col sm:flex-row gap-4 max-w-2xl mx-auto relative group">
+<div class="relative flex-1">
+<input class="w-full bg-surface-container-highest border-0 focus:ring-0 font-headline font-bold uppercase text-on-surface placeholder:text-on-surface-variant/50 py-5 px-6 rounded-md shadow-[inset_0_0_0_1px_rgba(73,72,71,0.2)] focus:shadow-[inset_0_0_0_2px_#ff5d26] transition-shadow" placeholder="ENTER YOUR EMAIL" type="email"/>
+</div>
+<button class="bg-gradient-to-br from-[#ff5d26] to-[#ff784d] text-on-primary-fixed font-headline font-bold text-lg py-5 px-10 rounded-md hover:brightness-110 transition-all flex-shrink-0" style="" type="submit">
+                    JOIN THE WAITLIST
+                </button>
+</form>
+<p class="font-body text-xs text-[#ff5d26] mt-4 uppercase tracking-widest font-bold" style="">Limited spots available for Q4 intake.</p>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-[#000000] w-full py-12 px-8 border-t border-outline-variant/10">
+<div class="flex flex-col md:flex-row justify-between items-center max-w-7xl mx-auto w-full gap-8">
+<div class="text-xl font-bold text-[#ff5d26] uppercase font-headline tracking-tighter" style="">Majaaa</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="font-headline text-sm uppercase text-[#adaaaa] hover:text-[#ff5d26] transition-colors opacity-80 hover:opacity-100 font-bold" href="#" style="">Privacy Policy</a>
+<a class="font-headline text-sm uppercase text-[#adaaaa] hover:text-[#ff5d26] transition-colors opacity-80 hover:opacity-100 font-bold" href="#" style="">Terms of Service</a>
+<a class="font-headline text-sm uppercase text-[#adaaaa] hover:text-[#ff5d26] transition-colors opacity-80 hover:opacity-100 font-bold" href="#" style="">Contact</a>
+<a class="font-headline text-sm uppercase text-[#adaaaa] hover:text-[#ff5d26] transition-colors opacity-80 hover:opacity-100 font-bold" href="#" style="">Careers</a>
+</div>
+<div class="font-body text-sm text-[#adaaaa] opacity-80 font-bold" style="">
+                © 2026 MAJAAA.gym. ALL RIGHTS RESERVED.
+            </div>
+</div>
+</footer>
+</body></html>

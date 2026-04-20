@@ -1,0 +1,149 @@
+{
+  "global": {
+    "siteName": "Majaaa",
+    "navigation": [
+      { "label": "Home", "href": "/" },
+      { "label": "programs", "href": "/programs" },
+      { "label": "trainers", "href": "/trainers" },
+      { "label": "gallery", "href": "/gallery" },
+      { "label": "Membership", "href": "/membership" }
+    ],
+    "navCta": "JOIN NOW",
+    "footer": {
+      "links": [
+        { "label": "Privacy Policy", "href": "#" },
+        { "label": "Terms of Service", "href": "#" },
+        { "label": "Contact", "href": "#" },
+        { "label": "Careers", "href": "#" }
+      ],
+      "copyright": "© 2026 MAJAAA.gym. ALL RIGHTS RESERVED."
+    }
+  },
+  "pages": {
+    "home": {
+      "hero": {
+        "headline_line1": "BUILD THE BODY",
+        "headline_line2": "YOU WANT",
+        "subheadline": "Elite training. Premium spaces. Proven results. We don't do easy. We do transformation. Step into the void and ignite your potential.",
+        "tagline": "improve your health — performance well",
+        "ctaPrimary": "START YOUR JOURNEY",
+        "ctaSecondary": "EXPLORE PROGRAMS",
+        "image": "/bg-dumbbell.png"
+      },
+      "why": {
+        "tag": "The Kinetic Standard",
+        "title": "What sets us apart",
+        "cards": [
+          {
+            "icon": "fitness_center",
+            "title": "Premium Facilities",
+            "description": "State-of-the-art equipment housed in an aggressively designed, acoustically engineered space that commands focus."
+          },
+          {
+            "icon": "groups",
+            "title": "Expert Trainers",
+            "description": "Industry veterans who demand precision. They don't just count reps; they redesign your movement mechanics."
+          },
+          {
+            "icon": "analytics",
+            "title": "Tailored Programs",
+            "description": "Data-driven architecture for your body. Every cycle, set, and session is meticulously planned for maximum yield."
+          }
+        ]
+      },
+      "results": {
+        "title_line1": "Numbers that speak",
+        "title_line2": "for themselves",
+        "description": "We don't deal in promises. We deal in metrics. Our community's dedication translates directly into measurable, undeniable progress.",
+        "cta": "View member results",
+        "stats": [
+          { "value": "2,847", "background_text": "2K+", "label": "Active Members" },
+          { "value": "89%", "background_text": "89%", "label": "Reach First Goal" },
+          { "value": "4.9 Stars", "rating": 4.9, "label": "Average Member Rating" }
+        ]
+      },
+      "gallery": {
+        "title": "See the space",
+        "cta": "Full Gallery",
+        "slots": [
+          [
+            { "title": "The Main Floor", "subtitle": "Cardio & Free Weights", "src": "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2940&auto=format&fit=crop" },
+            { "title": "Elite Equipment", "subtitle": "Precision Engineered", "src": "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=2070" }
+          ],
+          [
+            { "title": "Core Studio", "subtitle": "Balance & Strength", "src": "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=2000&auto=format&fit=crop" },
+            { "title": "Yoga Space", "subtitle": "Mind & Body", "src": "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=2000" }
+          ],
+          [
+            { "title": "Recovery Area", "subtitle": "Stretch & Mobility", "src": "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=2000&auto=format&fit=crop" },
+            { "title": "Power Racks", "subtitle": "Heavy Lifting", "src": "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=2000" }
+          ],
+          [
+            { "title": "Turf Zone", "subtitle": "Functional & HIIT", "src": "https://images.unsplash.com/photo-1549060279-7e168fcee0c2?q=80&w=2940&auto=format&fit=crop" },
+            { "title": "Conditioning", "subtitle": "Battle Ropes & Rings", "src": "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070" }
+          ]
+        ]
+      },
+      "testimonials": {
+        "title_line1": "Real",
+        "title_line2": "Stories",
+        "items": [
+          {
+            "name": "Marcus T.",
+            "role": "Member since 2022",
+            "quote": "\"The atmosphere here forces you to level up. It's not just a gym; it's a proving ground. The trainers completely rebuilt my squat mechanics.\"",
+            "image": "https://images.unsplash.com/photo-1564259885175-68a8f1fb117b?q=80&w=2000&auto=format&fit=crop"
+          },
+          {
+            "name": "Sarah J.",
+            "role": "Powerlifter",
+            "quote": "\"I've trained at premium spots across the city, but nothing matches the intensity and precision of Kinetic. The equipment selection is flawless.\"",
+            "image": "https://images.unsplash.com/photo-1609899517236-7783bc052ba9?q=80&w=2000&auto=format&fit=crop"
+          },
+          {
+            "name": "David R.",
+            "role": "Member since 2023",
+            "quote": "\"The data-driven approach to their programming changed everything for me. Cut the guesswork out entirely. Just show up and execute.\"",
+            "image": "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=2000&auto=format&fit=crop"
+          }
+        ]
+      },
+      "cta_section": {
+        "title_line1": "Start your",
+        "title_line2": "transformation",
+        "description": "Stop waiting for the perfect moment. Lock in your commitment today and secure your spot on the floor.",
+        "placeholder": "ENTER YOUR EMAIL",
+        "button": "JOIN THE WAITLIST",
+        "footnote": "Limited spots available for Q4 intake."
+      }
+    },
+    "programs": {
+      "header": {
+        "title": "Programs",
+        "subtitle": "Engineered for maximum output. Pick your path."
+      },
+      "programs": [
+        { "id": 1, "title": "Hypertrophy Matrix", "intensity": "High", "duration": "12 Weeks", "description": "Focused on absolute muscle synthesis and volume.", "image": "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=2000&auto=format&fit=crop" }
+      ]
+    },
+    "trainers": {
+      "header": {
+        "title": "The Vanguard",
+        "subtitle": "Industry veterans demanding perfection."
+      },
+      "list": [
+        { "id": 1, "name": "Marcus T.", "specialty": "Biomechanics", "image": "https://images.unsplash.com/photo-1564259885175-68a8f1fb117b?q=80&w=2000&auto=format&fit=crop" }
+      ]
+    },
+    "gallery": {
+      "header": { "title": "The Space" },
+      "images": ["https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2940&auto=format&fit=crop"]
+    },
+    "membership": {
+      "header": { "title": "Join the Ranks", "subtitle": "Commit to the process." },
+      "plans": [
+        { "id": 1, "isPopular": true, "name": "All Access", "price": "$120", "period": "/month", "features": ["24/7 Access", "Recovery Zone", "Monthly Assessment"] }
+      ]
+    }
+  }
+}
