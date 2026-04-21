@@ -1,11 +1,10 @@
 "use client";
 import React, { useState, useEffect } from 'react';
 import data from '@/data/data.json';
-import { motion, useScroll, useTransform, AnimatePresence, useMotionValueEvent } from 'framer-motion';
-import MagneticElement from '@/components/MagneticElement';
+import { motion, useScroll, useTransform, AnimatePresence, useMotionValueEvent, useSpring } from 'framer-motion';
 import TiltCard from '@/components/TiltCard';
 
-const frameUrls = Array.from({ length: 15 }).map((_, i) => `/dumbbell-sequence/Dumbbell_rolling_backwards_202604201244_${String(i + 25).padStart(5, '0')}.jpg`);
+const frameUrls = Array.from({ length: 240 }).map((_, i) => `/gym/Dumbell_Unload/ezgif-frame-${String(i + 1).padStart(3, '0')}.jpg`);
 
 function CarouselSlot({ slotConfig, idx }) {
   const [current, setCurrent] = useState(0);
@@ -58,21 +57,94 @@ function CarouselSlot({ slotConfig, idx }) {
 export default function Home() {
   const { hero, why, results, gallery, testimonials, cta_section } = data.pages.home;
   const { scrollY } = useScroll();
-  const yHeroBg = useTransform(scrollY, [0, 1000], [0, 300]);
+  const yHeroBg = useTransform(scrollY, [0, 2000], [0, 600]);
 
-  const frameIndex = useTransform(scrollY, [0, 600], [0, 14]);
+  const frameIndex = useTransform(scrollY, [0, 1500], [0, 239]);
+  const smoothFrameIndex = useSpring(frameIndex, { stiffness: 150, damping: 30, restDelta: 0.001 });
+  
   const [currentFrame, setCurrentFrame] = useState(0);
+  const canvasRef = React.useRef(null);
+  const imagesRef = React.useRef([]);
 
-  useMotionValueEvent(frameIndex, "change", (latest) => {
-    setCurrentFrame(Math.min(14, Math.max(0, Math.round(latest))));
+  const drawCover = React.useCallback((canvas, img) => {
+    if (!canvas || !img || !img.complete || img.naturalWidth === 0) return;
+    const ctx = canvas.getContext('2d');
+    const rect = canvas.getBoundingClientRect();
+    
+    if (rect.width === 0 || rect.height === 0) return;
+    
+    // Scale for Retina/High-DPI screens to fix low quality
+    const dpr = window.devicePixelRatio || 1;
+    const targetWidth = Math.floor(rect.width * dpr);
+    const targetHeight = Math.floor(rect.height * dpr);
+
+    if (canvas.width !== targetWidth || canvas.height !== targetHeight) {
+      canvas.width = targetWidth;
+      canvas.height = targetHeight;
+    }
+
+    // Force high-quality upscaling
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+
+    const canvasAspect = canvas.width / canvas.height;
+    const imgAspect = img.width / img.height;
+    let dx, dy, dw, dh;
+
+    if (canvasAspect > imgAspect) {
+      dw = canvas.width;
+      dh = canvas.width / imgAspect;
+      dx = 0;
+      dy = (canvas.height - dh) / 2;
+    } else {
+      dh = canvas.height;
+      dw = canvas.height * imgAspect;
+      dx = (canvas.width - dw) / 2;
+      dy = 0;
+    }
+    
+    ctx.fillStyle = '#0a0a0a';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, dx, dy, dw, dh);
+  }, []);
+
+  useMotionValueEvent(smoothFrameIndex, "change", (latest) => {
+    const nextFrame = Math.min(239, Math.max(0, Math.round(latest)));
+    if (nextFrame !== currentFrame) {
+      setCurrentFrame(nextFrame);
+      if (imagesRef.current[nextFrame] && imagesRef.current[nextFrame].complete) {
+        requestAnimationFrame(() => drawCover(canvasRef.current, imagesRef.current[nextFrame]));
+      }
+    }
   });
 
+  // Effect 1: Preload images ONCE
   useEffect(() => {
-    frameUrls.forEach(url => {
+    const images = [];
+    frameUrls.forEach((url, i) => {
       const img = new Image();
       img.src = url;
+      img.onload = () => {
+        // Try drawing initially when the first frame loads
+        if (i === 0 && canvasRef.current) {
+          drawCover(canvasRef.current, img);
+        }
+      };
+      images[i] = img;
     });
-  }, []);
+    imagesRef.current = images;
+  }, [drawCover]);
+
+  // Effect 2: Resize listener
+  useEffect(() => {
+    const handleResize = () => {
+      if (imagesRef.current[currentFrame]) {
+        drawCover(canvasRef.current, imagesRef.current[currentFrame]);
+      }
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, [currentFrame, drawCover]);
 
   const fadeUp = {
     hidden: { opacity: 0, y: 30 },
@@ -109,30 +181,24 @@ export default function Home() {
           </h1>
         </div>
 
-        {/* Layer 2 (z-2): Background photo animation sequence */}
+        {/* Layer 2 (z-2): Background photo animation sequence (Canvas) */}
         <motion.div style={{ 
           position: 'absolute', 
           inset: 0, 
           zIndex: 2, 
           y: yHeroBg,
         }}>
-          {frameUrls.map((url, i) => (
-            <img 
-              key={url}
-              src={url} 
-              alt={`Hero frame ${i}`} 
-              aria-hidden={currentFrame !== i}
-              style={{
-                 position: 'absolute',
-                 inset: 0,
-                 width: '100%',
-                 height: '100%',
-                 objectFit: 'cover',
-                 opacity: currentFrame === i ? 1 : 0,
-                 willChange: 'opacity'
-              }}
-            />
-          ))}
+          <canvas
+            ref={canvasRef}
+            style={{
+               position: 'absolute',
+               inset: 0,
+               width: '100%',
+               height: '100%',
+               willChange: 'transform',
+               filter: 'contrast(1.15) saturate(1.15) brightness(1.05)' // Enhances perceived quality of the low-res ezgif source
+            }}
+          />
           {/* Gradient overlay — keep content readable, darken left side more */}
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.15) 50%, rgba(0,0,0,0.1) 100%)', zIndex: 10 }}></div>
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.3) 0%, transparent 40%)', zIndex: 10 }}></div>
@@ -160,10 +226,10 @@ export default function Home() {
                 initial="hidden" animate="visible" variants={fadeUp} transition={{ duration: 0.8, delay: 0.25 }}
                 style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '2.5rem' }}
               >
-                <div style={{ width: '24px', height: '24px', borderRadius: '50%', backgroundColor: 'var(--primary-fixed-dim)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <div style={{ flexShrink: 0, width: '24px', height: '24px', borderRadius: '50%', backgroundColor: 'var(--primary-fixed-dim)', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
                   <span className="material-symbols-outlined" style={{ fontSize: '14px', color: 'white' }}>local_fire_department</span>
                 </div>
-                <span style={{ color: '#e5e5e5', fontSize: '1rem' }}>{hero.tagline}</span>
+                <span style={{ color: '#e5e5e5', fontSize: '1rem', whiteSpace: 'nowrap' }}>{hero.tagline}</span>
               </motion.div>
             )}
 
@@ -171,16 +237,12 @@ export default function Home() {
               initial="hidden" animate="visible" variants={fadeUp} transition={{ duration: 0.8, delay: 0.3 }}
               style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}
             >
-              <MagneticElement>
-                <button className="btn-primary" style={{ padding: '0.875rem 1.5rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.5rem', background: 'var(--primary-fixed-dim)', border: 'none', color: 'black' }}>
-                  {hero.ctaPrimary} <span className="material-symbols-outlined" style={{ fontSize: '1.25rem' }}>arrow_forward</span>
-                </button>
-              </MagneticElement>
-              <MagneticElement>
-                <button className="btn-secondary" style={{ padding: '0.875rem 1.5rem', fontWeight: 600, border: '1px solid #4a4a4a', color: 'white', background: 'transparent' }}>
-                  {hero.ctaSecondary}
-                </button>
-              </MagneticElement>
+              <button className="btn-primary" style={{ padding: '0.875rem 1.5rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.5rem', background: 'var(--primary-fixed-dim)', border: 'none', color: 'black' }}>
+                {hero.ctaPrimary}
+              </button>
+              <button className="btn-secondary" style={{ padding: '0.875rem 1.5rem', fontWeight: 600, border: '1px solid #4a4a4a', color: 'white', background: 'transparent' }}>
+                {hero.ctaSecondary}
+              </button>
             </motion.div>
           </div>
         </div>
@@ -231,7 +293,7 @@ export default function Home() {
             </h2>
             <p style={{ fontSize: '1.125rem', marginBottom: '2rem' }}>{results.description}</p>
             <a href="#" style={{ color: 'var(--primary-fixed-dim)', fontFamily: 'var(--font-display)', fontWeight: 700, textTransform: 'uppercase', display: 'flex', alignItems: 'center' }}>
-              {results.cta} <span className="material-symbols-outlined" style={{ marginLeft: '0.5rem', fontSize: '0.875rem' }}>arrow_forward_ios</span>
+              {results.cta}
             </a>
           </motion.div>
           <div className="grid-2">
@@ -276,7 +338,7 @@ export default function Home() {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '3rem' }}>
             <h2 style={{ fontSize: 'clamp(2.25rem, 4vw, 3rem)' }}>{gallery.title}</h2>
             <button style={{ background: 'none', border: 'none', color: 'var(--primary-fixed-dim)', fontFamily: 'var(--font-display)', fontWeight: 700, textTransform: 'uppercase', display: 'flex', alignItems: 'center', cursor: 'pointer' }}>
-              {gallery.cta} <span className="material-symbols-outlined" style={{ marginLeft: '0.5rem' }}>arrow_forward</span>
+              {gallery.cta}
             </button>
           </div>
           <div className="bento-grid">
@@ -351,11 +413,9 @@ export default function Home() {
               placeholder={cta_section.placeholder} 
               style={{ flex: 1, minWidth: '200px', background: 'var(--surface-container-highest)', border: 'none', padding: '1.25rem 1.5rem', borderRadius: '0.375rem', fontFamily: 'var(--font-display)', fontWeight: 700, textTransform: 'uppercase', color: 'var(--on-surface)', outline: 'none', boxShadow: 'inset 0 0 0 1px rgba(73,72,71,0.2)' }} 
             />
-            <MagneticElement>
-              <button className="btn-primary" style={{ padding: '1.25rem 2.5rem' }}>
-                {cta_section.button}
-              </button>
-            </MagneticElement>
+            <button className="btn-primary" style={{ padding: '1.25rem 2.5rem' }}>
+              {cta_section.button}
+            </button>
           </motion.form>
           <motion.p initial="hidden" whileInView="visible" viewport={{ once: false, amount: 0.1 }} variants={fadeUp} style={{ color: 'var(--primary-fixed-dim)', fontSize: '0.75rem', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '0.1em', marginTop: '1rem' }}>
              {cta_section.footnote}
